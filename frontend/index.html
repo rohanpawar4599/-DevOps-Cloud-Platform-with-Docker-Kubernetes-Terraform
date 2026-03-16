@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>DevOps Cloud Platform</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+margin:0;
+background:linear-gradient(135deg,#1f4037,#99f2c8);
+color:white;
+text-align:center;
+}
+
+header{
+background:rgba(0,0,0,0.3);
+padding:20px;
+font-size:28px;
+font-weight:bold;
+}
+
+.container{
+margin-top:60px;
+}
+
+.card{
+background:white;
+color:black;
+width:300px;
+margin:20px auto;
+padding:25px;
+border-radius:10px;
+box-shadow:0px 10px 20px rgba(0,0,0,0.2);
+}
+
+.card h2{
+margin-bottom:10px;
+}
+
+.status{
+font-weight:bold;
+color:green;
+}
+
+button{
+padding:10px 20px;
+border:none;
+background:#007bff;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+footer{
+margin-top:60px;
+padding:15px;
+font-size:14px;
+opacity:0.8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+DevOps Cloud Native Platform
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Frontend Service</h2>
+<p class="status">Running</p>
+</div>
+
+<div class="card">
+<h2>Backend API</h2>
+<p id="backendStatus">Checking...</p>
+<button onclick="checkBackend()">Check Backend</button>
+</div>
+
+</div>
+
+<footer>
+Built with Docker • Kubernetes • Terraform
+</footer>
+
+<script>
+
+function checkBackend(){
+
+fetch("http://localhost:3000/health")
+
+.then(res => res.json())
+
+.then(data=>{
+document.getElementById("backendStatus").innerText="Backend Running";
+document.getElementById("backendStatus").style.color="green";
+})
+
+.catch(()=>{
+document.getElementById("backendStatus").innerText="Backend Not Reachable";
+document.getElementById("backendStatus").style.color="red";
+});
+
+}
+
+</script>
+
+</body>
+</html>

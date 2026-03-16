@@ -1,0 +1,22 @@
+name: DevOps CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Build backend Docker image
+      run: docker build -t devops-backend ./backend
+
+    - name: Build frontend Docker image
+      run: docker build -t devops-frontend ./frontend
